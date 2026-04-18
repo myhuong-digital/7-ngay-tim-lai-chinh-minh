@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Ngày Tìm Lại Chính Mình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --ink: #1C1A17;
+    --ink-light: #4A4640;
+    --ink-muted: #8A8580;
+    --sage: #7A9B8A;
+    --sage-light: #E8F0EB;
+    --sage-dark: #4A6E58;
+    --terracotta: #C4735A;
+    --border: rgba(28,26,23,0.12);
+    --border-soft: rgba(28,26,23,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* TYPOGRAPHY */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.2; }
+
+  /* LAYOUT */
+  .container { max-width: 680px; margin: 0 auto; padding: 0 2rem; }
+  .container--wide { max-width: 760px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  .hero {
+    background: var(--cream);
+    padding: 80px 0 72px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--warm-white));
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    color: var(--ink-light);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-subtitle strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--warm-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 15px 32px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--ink-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--ink-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 12px 24px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+  .hero-note { font-size: 12px; color: var(--ink-muted); }
+
+  /* SECTION BASE */
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--border-soft); }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  /* OPENING COPY */
+  .opening p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 26px);
+    line-height: 1.65;
+    color: var(--ink);
+    font-weight: 300;
+    margin-bottom: 1.25em;
+  }
+
+  .opening p em { font-style: italic; color: var(--sage-dark); }
+
+  .opening p:last-child { margin-bottom: 0; }
+
+  /* FIT */
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+  @media (max-width: 600px) { .fit-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+  .fit-col h3 {
+    font-size: 18px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .fit-list { list-style: none; }
+
+  .fit-list li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--ink-light);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .fit-list li:last-child { border-bottom: none; }
+
+  .fit-list li::before {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    font-size: 12px;
+  }
+
+  .check-list li::before { content: '✓'; color: var(--sage-dark); }
+  .x-list li::before { content: '—'; color: var(--ink-muted); }
+
+  /* DAYS */
+  .days-list { display: flex; flex-direction: column; gap: 0; }
+
+  .day-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border-soft);
+    padding: 28px 0;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .day-item.visible { opacity: 1; transform: none; }
+  .day-item:first-child { border-top: 1px solid var(--border-soft); }
+
+  .day-num-col {
+    padding-top: 2px;
+  }
+
+  .day-num-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 500;
+  }
+
+  .day-num-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .day-content h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .day-content p {
+    font-size: 14.5px;
+    color: var(--ink-light);
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .day-insight {
+    font-size: 13px;
+    color: var(--sage-dark);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+  }
+
+  /* RESULTS */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 520px) { .results-grid { grid-template-columns: 1fr; } }
+
+  .result-card {
+    background: var(--cream);
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-light);
+    position: relative;
+    padding-left: 36px;
+  }
+
+  .result-card::before {
+    content: '→';
+    position: absolute;
+    left: 16px;
+    top: 18px;
+    color: var(--sage-dark);
+    font-size: 13px;
+  }
+
+  /* MENTOR */
+  .mentor-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 24px);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);
+    border-left: 2px solid var(--sage);
+    padding-left: 28px;
+    margin-bottom: 40px;
+  }
+
+  .mentor-body p {
+    font-size: 15px;
+    color: var(--ink-light);
+    line-height: 1.75;
+    margin-bottom: 1em;
+  }
+
+  .mentor-body p:last-child { margin-bottom: 0; }
+
+  /* OFFER */
+  .offer-items { display: flex; flex-direction: column; gap: 0; margin-top: 8px; }
+
+  .offer-item {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 16px;
+    align-items: start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .offer-item:first-child { border-top: 1px solid var(--border-soft); }
+
+  .offer-item-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .offer-item-body h4 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .offer-item-body p {
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  .offer-item-value {
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    padding-top: 4px;
+    font-weight: 300;
+    text-decoration: line-through;
+  }
+
+  /* STACK */
+  .stack-box {
+    background: var(--cream);
+    padding: 32px;
+    margin-top: 40px;
+  }
+
+  .stack-rows { margin-bottom: 20px; }
+
+  .stack-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--ink-light);
+  }
+
+  .stack-row:last-child { border-bottom: none; }
+
+  .stack-divider { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 4px; }
+
+  .stack-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .stack-total-label { font-size: 14px; color: var(--ink-light); }
+  .stack-total-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+
+  .stack-price-wrap { text-align: right; }
+  .stack-price-old { font-size: 13px; color: var(--ink-muted); text-decoration: line-through; }
+  .stack-price-new { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; color: var(--ink); line-height: 1.1; }
+
+  /* REFUND */
+  .refund-box {
+    margin-top: 28px;
+    padding: 24px 28px;
+    border: 1px solid var(--sage);
+    background: var(--sage-light);
+  }
+
+  .refund-box h4 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 12px;
+  }
+
+  .refund-conditions { list-style: none; margin: 12px 0; }
+
+  .refund-conditions li {
+    font-size: 14px;
+    color: var(--ink-light);
+    padding: 5px 0 5px 20px;
+    position: relative;
+  }
+
+  .refund-conditions li::before {
+    content: '·';
+    position: absolute;
+    left: 6px;
+    color: var(--sage-dark);
+  }
+
+  .refund-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(122,155,138,0.3);
+  }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 0; }
+
+  .faq-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .faq-item:first-child { border-top: 1px solid var(--border-soft); }
+
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .faq-a {
+    font-size: 14.5px;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  /* URGENCY */
+  .urgency {
+    background: var(--ink);
+    color: var(--warm-white);
+    padding: 72px 0;
+  }
+
+  .urgency .section-tag { color: rgba(255,255,255,0.4); }
+
+  .urgency p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 1em;
+  }
+
+  .urgency p:last-child { margin-bottom: 0; }
+
+  .urgency em {
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1em;
+  }
+
+  /* GUARANTEE */
+  .guarantee-box {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 32px;
+    margin-top: 40px;
+  }
+
+  .guarantee-box h3 {
+    font-size: 22px;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .guarantee-box p {
+    font-size: 14.5px;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  /* FINAL CTA */
+  .final-cta { background: var(--cream); padding: 80px 0; text-align: center; }
+
+  .final-cta h2 {
+    font-size: clamp(28px, 4.5vw, 44px);
+    font-weight: 300;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .final-cta .subtext {
+    font-size: 16px;
+    color: var(--ink-light);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .cta-row { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+  .cta-note { font-size: 12px; color: var(--ink-muted); }
+
+  /* MICRO CTA */
+  .micro-cta {
+    padding: 48px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .micro-cta p { font-size: 14px; color: var(--ink-muted); line-height: 1.7; max-width: 420px; margin: 0 auto; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  footer p { font-size: 12px; color: var(--ink-muted); }
+
+  /* STICKY BAR */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--ink);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 500;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sticky-bar.show { transform: translateY(0); }
+
+  .sticky-bar-text { font-size: 13px; color: rgba(255,255,255,0.75); }
+  .sticky-bar-text strong { color: #fff; }
+
+  .sticky-btn {
+    background: var(--sage);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .sticky-btn:hover { background: var(--sage-dark); }
+
+  @media (max-width: 480px) {
+    .container, .container--wide { padding: 0 1.25rem; }
+    section { padding: 56px 0; }
+    .offer-item { grid-template-columns: 36px 1fr; }
+    .offer-item-value { display: none; }
+    .hero { padding: 56px 0 52px; }
+    .stack-box { padding: 24px 20px; }
+    .sticky-bar-text { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero h1 { animation: fadeUp 0.6s ease 0.1s both; }
+  .hero-subtitle { animation: fadeUp 0.6s ease 0.2s both; }
+  .hero-cta-wrap { animation: fadeUp 0.6s ease 0.3s both; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Chương trình 7 ngày</p>
+    <h1>Tìm Lại <em>Chính Mình</em> —<br>Để Hôn Nhân Có Cơ<br>Hội Được Thở</h1>
+    <p class="hero-subtitle">7 ngày bài tập, phản chiếu, và nhìn lại chính mình.<br>
+    <strong>Dành cho người phụ nữ đang cảm thấy một mình — ngay cả khi anh ấy vẫn nằm bên cạnh.</strong></p>
+    <div class="hero-cta-wrap">
+      <a href="#dang-ky" class="btn-primary">Bắt đầu 7 ngày của bạn →</a>
+      <p class="hero-note">Đặt cọc 99.000đ — hoàn tiền 100% khi hoàn thành đủ 7 ngày</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPENING COPY -->
+<section class="opening">
+  <div class="container">
+    <span class="section-tag">Bạn đã cố gắng</span>
+    <p>Bạn đã cố gắng. Thật sự cố gắng.</p>
+    <p>Bạn đã nói chuyện. Đã hỏi. Đã thay đổi bản thân. Đã im lặng khi muốn nói. Đã nói khi cần im lặng. Và mỗi lần bạn tiến thêm một bước, anh lại lùi thêm một bước. Mỗi tối nằm xuống, anh vẫn ở đó — nhưng khoảng cách giữa hai người có thể đo bằng năm ánh sáng.</p>
+    <p>Có một đêm, bạn ngồi một mình và tự hỏi: <em>"Mình đang chiến đấu vì điều gì? Vì hôn nhân này — hay vì chính mình?"</em></p>
+    <p>Và đó là câu hỏi quan trọng nhất bạn từng đặt ra. Vì câu trả lời cho câu hỏi đó không nằm trong anh ấy. Nó nằm trong bạn.</p>
+    <p>Chương trình 7 Ngày Tìm Lại Chính Mình không phải công thức giữ chồng. Không phải bộ kỹ năng giao tiếp. Đây là 7 ngày bạn dừng lại và tìm lại người phụ nữ bạn đã là, trước khi mọi thứ trở nên mệt mỏi như bây giờ.</p>
+  </div>
+</section>
+
+<!-- FIT -->
+<section>
+  <div class="container">
+    <div class="fit-grid">
+      <div class="fit-col">
+        <h3>Chương trình này dành cho bạn nếu...</h3>
+        <ul class="fit-list check-list">
+          <li>Bạn đang trong hôn nhân nhưng cảm thấy cô đơn hơn cả khi ở một mình</li>
+          <li>Bạn đã thử nói chuyện, thử thay đổi — nhưng mỗi lần cố, anh càng rút lui xa hơn</li>
+          <li>Bạn không còn biết mình đang chiến đấu vì hôn nhân hay vì chính mình</li>
+          <li>Bạn đang đứng trước câu hỏi: tiếp tục hay buông — và chưa biết bắt đầu từ đâu</li>
+          <li>Bạn nhìn vào gương và không nhận ra người phụ nữ đứng đó nữa</li>
+          <li>Bạn muốn làm gì đó — không phải vì anh — mà vì chính bạn</li>
+        </ul>
+      </div>
+      <div class="fit-col">
+        <h3>Chương trình này không dành cho bạn nếu...</h3>
+        <ul class="fit-list x-list">
+          <li>Bạn đang tìm cách thay đổi anh ấy, hoặc muốn "chiến thuật" để anh quay lại gần hơn</li>
+          <li>Bạn chưa sẵn sàng nhìn vào chính mình — và chỉ muốn ai đó xác nhận rằng lỗi là của anh</li>
+          <li>Bạn đang trong tình huống bạo lực hoặc nguy hiểm — lúc này bạn cần hỗ trợ chuyên môn trực tiếp hơn</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAYS -->
+<section>
+  <div class="container">
+    <span class="section-tag">Lộ trình 7 ngày</span>
+    <div class="days-list" id="days-list">
+
+      <div class="day-item">
+        <div class="day-num-col">
+          <span class="day-num-label">Ngày</span>
+          <span class="day-num-val">01</span>
+        </div>
+        <div class="day-content">
+          <h3>Nhìn thấy vòng lặp đang phá hoại bạn</h3>
+          <p>Có một pattern bạn đang lặp đi lặp lại — mà không hề biết. Ngày đầu tiên, bạn học cách nhìn thấy nó rõ ràng, không phán xét bản thân. Bởi vì bạn không thể thay đổi điều bạn chưa nhìn thấy.</p>
+          <span class="day-insight">→ Khi hiểu được "mình đang làm gì", bạn lần đầu tiên có thể chọn — thay vì chỉ phản ứng.</span>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-num-col">
+          <span class="day-num-label">Ngày</span>
+          <span class="day-num-val">02</span>
+        </div>
+        <div class="day-content">
+          <h3>Đọc anh ấy đúng — không tự làm khổ mình</h3>
+          <p>Phần lớn nỗi đau không đến từ hành động của anh, mà đến từ cách bạn diễn giải nó. Hôm nay bạn sẽ học cách đọc những tín hiệu bạn đang đọc sai — và dừng lại trước khi chúng biến thành cơn đau.</p>
+          <span class="day-insight">→ Hiểu đúng không có nghĩa là chấp nhận tất cả. Nhưng nó giúp bạn phản ứng từ sự rõ ràng, không phải từ sự hoảng loạn.</span>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-num-col">
+          <span class="day-num-label">Ngày</span>
+          <span class="day-num-val">03</span>
+        </div>
+        <div class="day-content">
+          <h3>Dưới cơn giận — là điều bạn chưa dám nhìn</h3>
+          <p>Giận dữ, mệt mỏi, thất vọng — đó chỉ là lớp ngoài. Bên dưới là ba lớp cảm xúc sâu hơn mà hầu hết chúng ta chưa từng đặt tên cho chúng. Khi bạn chạm được vào đó, mọi thứ bắt đầu rõ hơn.</p>
+          <span class="day-insight">→ Cảm xúc thật không làm bạn yếu hơn. Nó cho bạn biết mình thật sự cần gì.</span>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-num-col">
+          <span class="day-num-label">Ngày</span>
+          <span class="day-num-val">04</span>
+        </div>
+        <div class="day-content">
+          <h3>Ranh giới không phải vũ khí — đó là cách bạn tự trọng</h3>
+          <p>Ranh giới thật sự không được đặt ra để kiểm soát ai. Nó được đặt ra vì bạn biết mình xứng đáng được đối xử tốt hơn. Hôm nay bạn xác định ranh giới đầu tiên của mình — và học cách sống đúng với nó.</p>
+          <span class="day-insight">→ Ranh giới rõ ràng không phá vỡ hôn nhân. Thiếu ranh giới mới làm bạn mất chính mình dần dần.</span>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-num-col">
+          <span class="day-num-label">Ngày</span>
+          <span class="day-num-val">05</span>
+        </div>
+        <div class="day-content">
+          <h3>Nói những điều quan trọng mà không leo thang</h3>
+          <p>Sự khác biệt giữa một cuộc nói chuyện và một cuộc tranh cãi thường chỉ nằm ở nơi bạn xuất phát khi bắt đầu nói. Hôm nay bạn học cách nói từ nơi vững chắc — thay vì từ nơi sợ hãi và thiếu thốn.</p>
+          <span class="day-insight">→ Khi bạn không cần anh đồng ý để cảm thấy ổn, bạn mới thật sự có thể nói thật.</span>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-num-col">
+          <span class="day-num-label">Ngày</span>
+          <span class="day-num-val">06</span>
+        </div>
+        <div class="day-content">
+          <h3>Điều bạn nợ chính mình</h3>
+          <p>Không phải nợ hôn nhân. Không phải nợ anh. Mà là điều bạn đã hứa với người phụ nữ bạn đã là — trước khi tất cả bắt đầu mệt mỏi. Hôm nay bạn bắt đầu xây lại bản thân đó, dù hôn nhân có đi về đâu đi chăng nữa.</p>
+          <span class="day-insight">→ Đây là ngày nhiều người nói là quan trọng nhất với họ.</span>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-num-col">
+          <span class="day-num-label">Ngày</span>
+          <span class="day-num-val">07</span>
+        </div>
+        <div class="day-content">
+          <h3>Bạn đủ mạnh để chọn — không phải chỉ để chịu đựng</h3>
+          <p>Ngày cuối cùng không phải một kết thúc. Đó là khoảnh khắc bạn nhìn lại và nhận ra bản thân đã khác. Bạn không cần tình huống bên ngoài thay đổi để cảm thấy vững. Bạn đã sẵn sàng để sống tiếp — với sự lựa chọn, không phải sự chịu đựng.</p>
+          <span class="day-insight">→ Đây là điểm mà hầu hết mọi người tưởng là điểm đến — nhưng thật ra là điểm khởi đầu.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section>
+  <div class="container">
+    <span class="section-tag">Sau 7 ngày, bạn sẽ có</span>
+    <div class="results-grid">
+      <div class="result-card">Nhận ra pattern đang lặp lại và có thể dừng lại trước khi phản ứng</div>
+      <div class="result-card">Hiểu cảm xúc thật dưới lớp giận dữ và mệt mỏi là gì</div>
+      <div class="result-card">Biết cách nói điều quan trọng mà không leo thang thành xung đột</div>
+      <div class="result-card">Ít nhất một ranh giới rõ ràng — và dám sống đúng với nó</div>
+      <div class="result-card">Tìm lại một phần con người mình trước khi có hôn nhân này</div>
+      <div class="result-card">Cảm thấy vững hơn — dù tình huống bên ngoài chưa thay đổi</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTOR -->
+<section>
+  <div class="container">
+    <span class="section-tag">Người đồng hành cùng bạn</span>
+    <blockquote class="mentor-quote">
+      "Có một giai đoạn trong hôn nhân của tôi, khoảng cách không còn đo được bằng mét nữa. Nó đo bằng những bữa cơm im lặng. Bằng những câu trả lời một chữ. Bằng đêm nằm cạnh nhau mà tay không chạm tay."
+    </blockquote>
+    <div class="mentor-body">
+      <p>Mình là Tiên, mình không phải chuyên gia tâm lý. Không có bằng cấp trị liệu. Nhưng mình đã từng ở đúng chỗ bạn đang đứng và đã đi qua giai đoạn vật vã nhất trong hôn nhân.</p>
+      <p>Điểm vỡ của Tiên là một buổi tối ngồi trong nhà tắm khóc một mình và nhận ra mình không biết mình đang chiến đấu vì điều gì nữa. Và đó là khoảnh khắc mọi thứ bắt đầu thay đổi — không phải vì Tiên tìm ra cách giữ chồng, mà vì Tiên quyết định tìm lại chính mình trước.</p>
+      <p>7 ngày trong chương trình này là những gì Tiên ước mình có khi đi qua hành trình đó. Không phải công thức. Không phải phép màu. Mà là những câu hỏi đúng — và một người thật sự đồng hành với mình.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="dang-ky">
+  <div class="container">
+    <span class="section-tag">Những gì bạn nhận được khi tham gia chương trình</span>
+    <div class="offer-items">
+
+      <div class="offer-item">
+        <div class="offer-item-num">01</div>
+        <div class="offer-item-body">
+          <h4>Tài liệu 7 ngày — gửi mỗi sáng</h4>
+          <p>Mỗi ngày bạn nhận một chương gồm bài đọc sâu, phân tích tâm lý và bài tập viết phản chiếu. Không bị overwhelm — mỗi ngày một bước, đủ để thấm, chỉ cần 20 phút.</p>
+        </div>
+        <div class="offer-item-value">350.000đ</div>
+      </div>
+
+      <div class="offer-item">
+        <div class="offer-item-num">02</div>
+        <div class="offer-item-body">
+          <h4>Nhóm kín chỉ dành cho người trong chương trình</h4>
+          <p>Không gian riêng tư, không phán xét. Có những người phụ nữ đang ở cùng chỗ bạn đứng, cùng làm, cùng chia sẻ. Bạn không đi một mình.</p>
+        </div>
+        <div class="offer-item-value">200.000đ</div>
+      </div>
+
+      <div class="offer-item">
+        <div class="offer-item-num">03</div>
+        <div class="offer-item-body">
+          <h4>Hỗ trợ trực tiếp từ người đã đi qua</h4>
+          <p>Tiên đọc bài tập của bạn và phản hồi cá nhân trong suốt 7 ngày. Không phải chatbot. Không phải template. Là người thật đã từng ở đúng chỗ bạn đang đứng.</p>
+        </div>
+        <div class="offer-item-value">500.000đ</div>
+      </div>
+
+      <div class="offer-item">
+        <div class="offer-item-num">04</div>
+        <div class="offer-item-body">
+          <h4>Quyền ở lại nhóm sau 7 ngày</h4>
+          <p>Sau khi hoàn thành, bạn vẫn ở trong nhóm. Hành trình không dừng lại ở ngày thứ 7.</p>
+        </div>
+        <div class="offer-item-value">150.000đ</div>
+      </div>
+
+    </div>
+
+    <div class="stack-box">
+      <div class="stack-rows">
+        <div class="stack-row"><span>Tài liệu 7 ngày</span><span>350.000đ</span></div>
+        <div class="stack-row"><span>Nhóm kín đồng hành</span><span>200.000đ</span></div>
+        <div class="stack-row"><span>Phản hồi cá nhân từ Tiên</span><span>500.000đ</span></div>
+        <div class="stack-row"><span>Quyền ở lại nhóm</span><span>150.000đ</span></div>
+      </div>
+      <div class="stack-divider">
+        <div class="stack-total-row">
+          <div>
+            <div class="stack-total-label">Bạn chỉ đặt cọc</div>
+            <div class="stack-total-sub">Toàn bộ tài nguyên trên, hoàn tiền khi hoàn thành đủ 7 ngày</div>
+          </div>
+          <div class="stack-price-wrap">
+            <div class="stack-price-old">1.200.000đ</div>
+            <div class="stack-price-new">99.000đ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="refund-box">
+      <h4>Điều kiện hoàn tiền 100%</h4>
+      <ul class="refund-conditions">
+        <li>Tham gia nhóm kín và làm bài tập đủ 7/7 ngày</li>
+        <li>Nộp bài tập mỗi ngày vào nhóm</li>
+        <li>Không cần bài tập hoàn hảo — chỉ cần làm đủ</li>
+      </ul>
+      <div class="refund-note">
+        Nếu bỏ giữa chừng, khoản cọc sẽ không được hoàn. Tiền hoàn trong vòng 3 ngày làm việc sau khi kết thúc chương trình.
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; text-align: center;">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmg6N3hohnGgTuO3whvN1mmwbLHQO2hr8OSdWXhrXm17m3jg/viewform?usp=header" target="_blank" class="btn-primary" style="display:inline-block; font-size: 15px; padding: 17px 40px;">Đăng ký tại đây →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Câu hỏi bạn có thể đang nghĩ đến</span>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q">"Tôi không biết có đủ thời gian không — cuộc sống của tôi đang rất bận."</div>
+        <div class="faq-a">Mỗi ngày chỉ cần 20 phút. Không phải 2 tiếng. Tài liệu được thiết kế để bạn làm vào bất kỳ lúc nào — sáng sớm trước khi nhà thức dậy, giờ nghỉ trưa, hay đêm muộn khi mọi thứ đã yên. Bởi vì 20 phút mỗi ngày cho chính mình không phải xa xỉ — đó là điều tối thiểu bạn xứng đáng có.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">"Chương trình này miễn phí — liệu có thật sự giá trị không?"</div>
+        <div class="faq-a">Cọc 99.000đ tồn tại không phải để thu tiền bạn. Nó tồn tại để bạn thật sự làm — thay vì đăng ký rồi để đó. Nếu bạn hoàn thành đủ 7 ngày, tiền hoàn về. Còn nếu bạn thấy 7 ngày không thay đổi gì, bạn có quyền nói điều đó. Nhưng hầu như ai đã làm đủ đều nói ngược lại.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">"Tôi không chắc hôn nhân của mình có cứu được không — chương trình này có giúp ích gì không?"</div>
+        <div class="faq-a">Chương trình này không hứa sẽ cứu hôn nhân của bạn. Không ai có thể hứa điều đó — vì nó phụ thuộc vào hai người, không phải một. Điều chương trình này hứa là: sau 7 ngày, bạn sẽ vững hơn. Rõ hơn. Và dù hôn nhân đi về đâu, bạn sẽ biết mình đang chọn — không phải chỉ đang chịu đựng.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">"Tôi muốn suy nghĩ thêm..."</div>
+        <div class="faq-a">Hoàn toàn được. Nhưng nếu bạn đã đọc đến đây, có lẽ bạn đã suy nghĩ đủ lâu rồi. Câu hỏi không phải là liệu chương trình này có phù hợp không — mà là bạn có thật sự sẵn sàng dành 7 ngày cho chính mình không. Chỉ 7 ngày. Và 20 phút mỗi ngày.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section class="urgency">
+  <div class="container">
+    <span class="section-tag">Lưu ý</span>
+    <p>Mỗi đợt chương trình chỉ nhận số lượng người giới hạn — vì Tiên đọc và phản hồi cá nhân từng bài tập. Khi nhóm đầy, đăng ký sẽ đóng cho đến đợt tiếp theo.</p>
+    <p><em>Còn một điều nữa: mỗi ngày bạn tiếp tục vòng lặp cũ — không phải không có cái giá phải trả.</em></p>
+  </div>
+</section>
+
+<!-- GUARANTEE + FINAL CTA -->
+<section>
+  <div class="container">
+    <div class="guarantee-box">
+      <h3>Cam kết hoàn tiền 100%</h3>
+      <p>Nếu bạn hoàn thành đủ 7 ngày bài tập, 99.000đ cọc sẽ được hoàn về ngay sau đó — không cần giải thích, không cần lý do. Cam kết này tồn tại vì Tiên tin rằng ai thật sự làm đủ 7 ngày sẽ nhận được điều gì đó có giá trị hơn số tiền đó rất nhiều. Và nếu không — bạn không mất gì cả.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container" style="text-align: center;">
+    <span class="section-tag" style="text-align: center; display: block;">Bắt đầu</span>
+    <h2>Bắt đầu 7 ngày<br><em>của bạn</em></h2>
+    <p class="subtext">Bạn không cần tình huống thay đổi để bắt đầu. Bạn chỉ cần 7 ngày — và sự sẵn sàng nhìn vào chính mình.<br><br>Người phụ nữ bạn đã là vẫn còn ở đó. Đã đến lúc tìm lại cô ấy.</p>
+    <div class="cta-row">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmg6N3hohnGgTuO3whvN1mmwbLHQO2hr8OSdWXhrXm17m3jg/viewform?usp=header" target="_blank" class="btn-primary" style="font-size: 15px; padding: 17px 44px;">Đặt cọc 99.000đ — bắt đầu ngay →</a>
+      <p class="cta-note">Hoàn tiền 100% khi hoàn thành đủ 7 ngày</p>
+    </div>
+  </div>
+</section>
+
+<!-- MICRO CTA -->
+<div class="micro-cta">
+  <div class="container">
+    <p>Chưa sẵn sàng đăng ký ngay? Không sao cả.<br>
+    Nếu bạn muốn hỏi thêm về chương trình trước khi quyết định, bạn có thể nhắn thẳng cho Tiên — không có áp lực, không có pitch thêm. Chỉ là câu trả lời thật.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Nguyễn Cẩm Tiên · 7 Ngày Tìm Lại Chính Mình</p>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="sticky-bar">
+  <div class="sticky-bar-text"><strong>7 Ngày Tìm Lại Chính Mình</strong> — Đặt cọc 99.000đ, hoàn tiền khi hoàn thành</div>
+  <button class="sticky-btn" onclick="document.getElementById('dang-ky').scrollIntoView({behavior:'smooth'})">Đăng ký ngay →</button>
+</div>
+
+<script>
+  // Sticky bar on scroll
+  const stickyBar = document.getElementById('sticky-bar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      stickyBar.classList.add('show');
+    } else {
+      stickyBar.classList.remove('show');
+    }
+  });
+
+  // Day items fade in on scroll
+  const dayItems = document.querySelectorAll('.day-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 60 * Array.from(dayItems).indexOf(entry.target));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  dayItems.forEach(item => observer.observe(item));
+</script>
+
+</body>
+</html>
